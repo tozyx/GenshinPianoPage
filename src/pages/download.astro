@@ -15,6 +15,8 @@ const releaseUrl = 'https://github.com/tozyx/GenshinPiano/releases/latest';
     <aside class="notice"><strong>安装方式</strong><ol><li>下载对应 ZIP 并完整解压。</li><li>放入具有写入权限的目录，不要放在 Program Files。</li><li>运行 <code>GenshinPiano.exe</code>。</li></ol><p>正式发布包同时提供 SHA-256 与 RSA 签名验证。</p></aside>
   </section>
   <script>
+import { loadReleases } from '../utils/releases';
+
     const repoApi = 'https://api.github.com/repos/tozyx/GenshinPiano/releases/latest';
     const releaseFallback = 'https://github.com/tozyx/GenshinPiano/releases/latest';
     const buttons = document.querySelectorAll<HTMLButtonElement>('[data-target]');
@@ -31,7 +33,8 @@ const releaseUrl = 'https://github.com/tozyx/GenshinPiano/releases/latest';
       const sidecars = document.querySelector<HTMLElement>(`[data-sidecars="${kind}"]`); const hash = assets.find((asset) => asset.name === `${zip.name}.sha256`); const signature = assets.find((asset) => asset.name === `${zip.name}.sig`);
       if (sidecars && (hash || signature)) { sidecars.hidden = false; sidecars.replaceChildren(); [[hash,'SHA-256'],[signature,'RSA 签名']].forEach(([asset,label]) => { if (!asset) return; const link=document.createElement('a'); link.href=asset.browser_download_url; link.textContent=String(label); sidecars.append(link); }); }
     };
-    fetch(repoApi, { headers: { Accept: 'application/vnd.github+json' } }).then((response) => { if (!response.ok) throw new Error(String(response.status)); return response.json(); }).then((release) => {
+        loadReleases((data,live)=>{const release=data.releases.find(item=>!item.prerelease);if(!release)return;const notice=document.querySelector<HTMLElement>('[data-release-error]');if(notice){notice.hidden=live;notice.textContent='显示备用版本信息 · 同步于 '+new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:'medium'}).format(new Date(data.syncedAt));}
+
       const version = document.querySelector<HTMLElement>('[data-release-version]'); const date = document.querySelector<HTMLElement>('[data-release-date]');
       if (version) version.textContent = release.name || release.tag_name; if (date) date.textContent = `发布于 ${new Intl.DateTimeFormat('zh-CN',{dateStyle:'long'}).format(new Date(release.published_at))}`;
       setAsset(release.assets, 'standalone'); setAsset(release.assets, 'framework');

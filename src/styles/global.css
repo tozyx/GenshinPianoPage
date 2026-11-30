@@ -414,3 +414,10 @@ body.practice-page-fullscreen .practice-intro { display:block }
 .practice-drop-overlay.visible { opacity:1;visibility:visible;transform:scale(1);transition-delay:0s }
 @media(max-width:720px){.practice-footer-actions{gap:4px}.practice-import{min-height:30px;padding:0 9px;font-size:.65rem}}
 @media(max-width:900px),(pointer:coarse){.practice-studio:fullscreen .practice-import,.practice-studio.mobile-preview .practice-import{display:none}}
+ .practice-result { padding:16px 22px;border-top:1px solid var(--line);background:var(--surface);color:var(--ink) }
+ .practice-result[hidden] { display:none }
+ .practice-result p { margin:0 0 10px;font-size:.85rem;line-height:1.6 }
+ .practice-result button { margin:0 8px 6px 0;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--aqua);cursor:pointer }
+ .practice-import-summary { margin:0;padding:9px 22px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.75rem;line-height:1.6;background:var(--surface) }
+ .practice-import-summary[hidden] { display:none }
+ .lyre-key { touch-action:none;-webkit-touch-callout:none;user-select:none }

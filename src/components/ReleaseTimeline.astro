@@ -13,6 +13,7 @@ const zh = locale === 'zh';
   <div class="release-feed-list" data-release-list></div>
 </div>
 <script>
+  import { loadReleases } from '../utils/releases';
   const root = document.querySelector<HTMLElement>('[data-release-feed]');
   if (root) {
     const locale = root.dataset.locale === 'en' ? 'en' : 'zh';
@@ -42,9 +43,7 @@ const zh = locale === 'zh';
       });
     };
     buttons.forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter||'stable';buttons.forEach(b=>b.classList.toggle('active',b===button));render();}));
-    fetch('https://api.github.com/repos/tozyx/GenshinPiano/releases?per_page=20',{headers:{Accept:'application/vnd.github+json'}})
-      .then(response=>{if(!response.ok)throw new Error(String(response.status));return response.json();})
-      .then(data=>{releases=Array.isArray(data)?data.filter(r=>!r.draft):[];if(status)status.textContent=t.synced+' · '+releases.length;render();})
+    loadReleases((data,live)=>{releases=data.releases;if(status)status.textContent=live?t.synced+' · '+releases.length:(locale==='zh'?'显示备用版本信息 · 同步于 ':'Showing saved releases · Synced ')+new Intl.DateTimeFormat(locale==='zh'?'zh-CN':'en-US',{dateStyle:'medium'}).format(new Date(data.syncedAt));render();})
       .catch(()=>{if(status){status.textContent=t.failed;status.classList.add('error');}if(list){const a=document.createElement('a');a.className='button button-secondary';a.href='https://github.com/tozyx/GenshinPiano/releases';a.textContent='GitHub Releases →';list.append(a);}});
   }
 </script>
