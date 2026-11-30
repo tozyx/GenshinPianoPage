@@ -10,8 +10,38 @@ const alternatePath = locale === 'en' ? (pathname.replace(/^\/en(?=\/|$)/,'') ||
 ---
 <header class="site-header shell"><a class="brand" href={`${prefix}/`} aria-label={locale==='en'?'GenshinPiano home':'GenshinPiano 首页'}><img src="/app-icon.png" alt="" width="38" height="38" /><span>GenshinPiano</span></a><nav class="nav" aria-label={locale==='en'?'Main navigation':'主导航'}>{links.map(([href,label]) => <a href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</a>)}<a class="language-switch" href={alternatePath} data-language-switch data-locale={locale==='en'?'zh':'en'}>{locale==='en'?'中文':'EN'}</a></nav><button class="menu-button" type="button" aria-label={locale==='en'?'Open navigation':'打开导航'} aria-expanded="false">☰</button></header>
 <div class="mobile-nav" hidden>{links.map(([href,label]) => <a href={href}>{label}</a>)}<a class="language-switch" href={alternatePath} data-language-switch data-locale={locale==='en'?'zh':'en'}>{locale==='en'?'切换至中文':'Switch to English'}</a></div>
+{(pathname === '/' || pathname === '/en/') && (
+  <p class="language-suggestion shell" data-language-suggestion hidden>
+    <a class="language-switch" href={alternatePath} data-language-switch data-locale={locale === 'en' ? 'zh' : 'en'} lang={locale === 'en' ? 'zh-CN' : 'en'}>
+      {locale === 'en' ? '浏览中文版' : 'View this site in English'}
+    </a>
+  </p>
+)}
 <script>
   const button=document.querySelector<HTMLButtonElement>('.menu-button'); const menu=document.querySelector<HTMLElement>('.mobile-nav');
   button?.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!open));if(menu)menu.hidden=open;});
-  document.querySelectorAll<HTMLAnchorElement>('[data-language-switch]').forEach(link=>link.addEventListener('click',()=>localStorage.setItem('gpiano-locale',link.dataset.locale||'zh')));
+  const preferenceKey = 'gpiano-locale';
+  document.querySelectorAll<HTMLAnchorElement>('[data-language-switch]').forEach(link => {
+    link.addEventListener('click', () => {
+      try { localStorage.setItem(preferenceKey, link.dataset.locale || 'zh'); } catch {}
+    });
+  });
+
+  const suggestion = document.querySelector<HTMLElement>('[data-language-suggestion]');
+  const suggestedLocale = suggestion?.querySelector<HTMLAnchorElement>('[data-language-switch]')?.dataset.locale;
+  if (suggestion && suggestedLocale) {
+    let savedLocale = null;
+    try { savedLocale = localStorage.getItem(preferenceKey); } catch {}
+    const languages = navigator.languages.length ? navigator.languages : [navigator.language];
+    const browserLocale = languages.some(language => /^zh(?:-|$)/i.test(language)) ? 'zh' : 'en';
+    const preferredLocale = savedLocale === 'zh' || savedLocale === 'en' ? savedLocale : browserLocale;
+    suggestion.hidden = preferredLocale !== suggestedLocale;
+  }
 </script>
+
+<style>
+  .language-suggestion {
+    margin-block: 0;
+    text-align: end;
+  }
+</style>
