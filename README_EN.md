@@ -4,7 +4,7 @@
 
 The official website repository for GenshinPiano, featuring software downloads, bilingual documentation, release notes, and an interactive 21-key practice studio with multiple instrument sounds.
 
-- Website: [https://tozyx.github.io/](https://tozyx.github.io/)
+- Website: [https://tozyx.github.io/GenshinPianoPage/](https://tozyx.github.io/GenshinPianoPage/)
 - Application source: [tozyx/GenshinPiano](https://github.com/tozyx/GenshinPiano)
 - Releases: [GitHub Releases](https://github.com/tozyx/GenshinPiano/releases)
 
@@ -12,7 +12,7 @@ The official website repository for GenshinPiano, featuring software downloads, 
 
 ## Features
 
-- Automatic browser-language detection with manual Chinese and English switching
+- Homepage language suggestions and manual Chinese and English switching
 - Product overview, downloads, FAQ, privacy policy, and other complete pages
 - Searchable bilingual documentation
 - Release information, downloads, and changelogs loaded from GitHub Releases
@@ -54,7 +54,7 @@ pnpm dev
 The website is available at:
 
 ```text
-http://localhost:4321
+http://localhost:4321/GenshinPianoPage/
 ```
 
 Create a production build:

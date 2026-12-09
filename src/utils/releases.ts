@@ -1,3 +1,5 @@
+import { sitePath } from './sitePaths';
+
 export type Release = { name: string; tag_name: string; html_url: string; published_at: string; body: string; prerelease: boolean; draft?: boolean; assets: { name: string; size: number; browser_download_url: string }[] };
 type Snapshot = { syncedAt: string; releases: Release[] };
 const cacheKey = 'gpiano-release-cache-v1';
@@ -13,7 +15,7 @@ export async function loadReleases(onUpdate: (data: Snapshot, live: boolean) => 
     if (data && (!fallback || Date.parse(data.syncedAt) > Date.parse(fallback.syncedAt))) { fallback = data; onUpdate(data, false); }
   };
   try { accept(normalize(JSON.parse(localStorage.getItem(cacheKey) || 'null'))); } catch {}
-  const snapshot = fetch('/releases-snapshot.json', { signal: AbortSignal.timeout(4000) }).then(r => r.ok ? r.json() : null).then(value => accept(normalize(value))).catch(() => {});
+  const snapshot = fetch(sitePath('/releases-snapshot.json'), { signal: AbortSignal.timeout(4000) }).then(r => r.ok ? r.json() : null).then(value => accept(normalize(value))).catch(() => {});
   try {
     const response = await fetch('https://api.github.com/repos/tozyx/GenshinPiano/releases?per_page=20', { headers: { Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error(String(response.status));

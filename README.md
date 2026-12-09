@@ -4,7 +4,7 @@
 
 GenshinPiano 的官方网站仓库，提供产品介绍、软件下载、在线文档、更新日志以及中英文页面。
 
-- 网站：[https://tozyx.github.io/](https://tozyx.github.io/)
+- 网站：[https://tozyx.github.io/GenshinPianoPage/](https://tozyx.github.io/GenshinPianoPage/)
 - 软件源码：[tozyx/GenshinPiano](https://github.com/tozyx/GenshinPiano)
 - 发布版本：[GitHub Releases](https://github.com/tozyx/GenshinPiano/releases)
 
@@ -12,7 +12,7 @@ GenshinPiano 的官方网站仓库，提供产品介绍、软件下载、在线�
 
 ## 网站功能
 
-- 自动匹配浏览器语言，并支持中英文手动切换
+- 首页按浏览器语言提示切换，并支持中英文手动切换
 - 产品功能、下载、FAQ、隐私说明等完整页面
 - 可搜索的中英文在线使用文档
 - 从 GitHub Releases 获取版本信息、下载文件与更新日志
@@ -53,7 +53,7 @@ pnpm dev
 默认访问：
 
 ```text
-http://localhost:4321
+http://localhost:4321/GenshinPianoPage/
 ```
 
 构建生产版本：

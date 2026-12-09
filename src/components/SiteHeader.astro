@@ -1,15 +1,16 @@
 ---
+import { alternatePagePath, pagePath, sitePath } from '../utils/sitePaths';
 interface Props { locale: 'zh' | 'en'; }
 const { locale } = Astro.props;
-const pathname = Astro.url.pathname;
+const pathname = pagePath(Astro.url.pathname);
 const prefix = locale === 'en' ? '/en' : '';
 const labels = locale === 'en' ? ['Features','Practice','Download','Docs','Changelog','FAQ'] : ['功能','练习','下载','文档','更新日志','FAQ'];
 const routes = ['/features/','/practice/','/download/','/docs/','/changelog/','/faq/'];
 const links = routes.map((route,index) => [`${prefix}${route}`, labels[index]]);
-const alternatePath = locale === 'en' ? (pathname.replace(/^\/en(?=\/|$)/,'') || '/') : (pathname === '/' ? '/en/' : `/en${pathname}`);
+const alternatePath = sitePath(alternatePagePath(pathname, locale));
 ---
-<header class="site-header shell"><a class="brand" href={`${prefix}/`} aria-label={locale==='en'?'GenshinPiano home':'GenshinPiano 首页'}><img src="/app-icon.png" alt="" width="38" height="38" /><span>GenshinPiano</span></a><nav class="nav" aria-label={locale==='en'?'Main navigation':'主导航'}>{links.map(([href,label]) => <a href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</a>)}<a class="language-switch" href={alternatePath} data-language-switch data-locale={locale==='en'?'zh':'en'}>{locale==='en'?'中文':'EN'}</a></nav><button class="menu-button" type="button" aria-label={locale==='en'?'Open navigation':'打开导航'} aria-expanded="false">☰</button></header>
-<div class="mobile-nav" hidden>{links.map(([href,label]) => <a href={href}>{label}</a>)}<a class="language-switch" href={alternatePath} data-language-switch data-locale={locale==='en'?'zh':'en'}>{locale==='en'?'切换至中文':'Switch to English'}</a></div>
+<header class="site-header shell"><a class="brand" href={sitePath(`${prefix}/`)} aria-label={locale==='en'?'GenshinPiano home':'GenshinPiano 首页'}><img src={sitePath('/app-icon.png')} alt="" width="38" height="38" /><span>GenshinPiano</span></a><nav class="nav" aria-label={locale==='en'?'Main navigation':'主导航'}>{links.map(([href,label]) => <a href={sitePath(href)} aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</a>)}<a class="language-switch" href={alternatePath} data-language-switch data-locale={locale==='en'?'zh':'en'}>{locale==='en'?'中文':'EN'}</a></nav><button class="menu-button" type="button" aria-label={locale==='en'?'Open navigation':'打开导航'} aria-expanded="false">☰</button></header>
+<div class="mobile-nav" hidden>{links.map(([href,label]) => <a href={sitePath(href)}>{label}</a>)}<a class="language-switch" href={alternatePath} data-language-switch data-locale={locale==='en'?'zh':'en'}>{locale==='en'?'切换至中文':'Switch to English'}</a></div>
 {(pathname === '/' || pathname === '/en/') && (
   <p class="language-suggestion shell" data-language-suggestion hidden>
     <a class="language-switch" href={alternatePath} data-language-switch data-locale={locale === 'en' ? 'zh' : 'en'} lang={locale === 'en' ? 'zh-CN' : 'en'}>

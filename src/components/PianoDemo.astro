@@ -1,5 +1,6 @@
 ---
-const isEnglish = Astro.url.pathname.startsWith('/en');
+import { pagePath } from '../utils/sitePaths';
+const isEnglish = pagePath(Astro.url.pathname).startsWith('/en/');
 ---
 <div class="roll-window interactive-roll" data-piano-demo data-locale={isEnglish?'en':'zh'}>
   <div class="window-bar"><i></i><i></i><i></i><span>Piano Roll · Interactive</span><button class="demo-play" type="button" data-demo-play aria-label={isEnglish?'Play piano demo':'播放琴键演示'}><span aria-hidden="true">▶</span> {isEnglish?'Demo':'演示'}</button></div>
